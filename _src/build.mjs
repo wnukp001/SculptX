@@ -29,8 +29,8 @@ const header = (current) => `
   <a class="logo" href="${link('')}" aria-label="Sculpt X, home">${logo(140, 66)}</a>
   <nav class="nav" aria-label="Main">
     <a class="tl" href="${link('how-we-can-help')}"${current === 'help' ? ' aria-current="page"' : ''}>How we can help</a>
-    <a class="tl" href="${site.instagram}" ${ext}>Instagram</a>
     <a class="btn sage" href="${link('contact')}"${current === 'contact' ? ' aria-current="page"' : ''}>Talk to us</a>
+    <a class="ig" href="${site.instagram}" ${ext} aria-label="Sculpt X on Instagram"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg></a>
   </nav>
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog" data-open-menu><i></i><i></i></button>
 </header>`;
