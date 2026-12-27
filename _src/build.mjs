@@ -97,6 +97,8 @@ const enquiry = (h, contact) => `
   </div>
 </section>`;
 
+const card = (label, title, text) => `<li class="card"><div class="card-top"><span>${label}</span><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.5v15M3.5 11l6.5 6.5 6.5-6.5"/></svg></i></div><h3>${title}</h3><p>${text}</p></li>`;
+
 const row = (title, text, h = 'h3') => `<div class="row"><${h} class="h4">${title}</${h}><p>${text}</p></div>`;
 
 const home = `
@@ -113,19 +115,21 @@ const home = `
 <main>
 <section class="sage-bg" id="case-study">
   <div class="wrap pad">
+    <p class="case-tag"><span>Case study</span> Premier League footballer</p>
     <div class="case">
       <div class="stack">
-        <p class="tag">Case study: Premier League footballer</p>
-        <h2 class="h2 h2-s">Several properties.<br>One negotiation.</h2>
-        <p class="body">We handled the purchase of several rental properties for a Premier League footballer as a single deal. We manage them for him now.</p>
+        <h2 class="h2 h2-l">Several<br>properties.<br>One negotiation.</h2>
+        <p class="lead">We handled the purchase of several rental properties for a Premier League footballer as a single deal. We manage them for him now.</p>
+        <div class="actions"><a class="btn dark" href="#enquiry">Talk to us</a><a class="btn line-ink" href="#results">See our work</a></div>
       </div>
-      <div class="rows ink">
-        ${row('Below asking', 'We negotiated the price down before terms were agreed.')}
-        ${row('Below valuation', 'The lender valued the properties above the price he paid.')}
-        ${row('Under forecast', 'The total cost to complete finished below our first estimate.')}
-      </div>
+      <div class="shot"><img src="${A}/img/mansion.webp" srcset="${A}/img/mansion-700.webp 700w, ${A}/img/mansion.webp 1000w" sizes="(max-width:900px) 92vw, 596px" width="1000" height="1000" loading="lazy" alt="Red-brick mansion block with white balconies on a London street corner"></div>
     </div>
-    <figure class="quote"><blockquote>“The process is completely stress-free and handled by the team.”</blockquote><figcaption class="tag">Premier League footballer, Sculpt X client</figcaption></figure>
+    <ul class="cards" id="results">
+      ${card('Price', 'Below asking', 'We negotiated the price down before terms were agreed.')}
+      ${card('Valuation', 'Below valuation', 'The lender valued the properties above the price he paid.')}
+      ${card('Total cost', 'Under forecast', 'The total cost to complete finished below our first estimate.')}
+    </ul>
+    <figure class="quote"><blockquote>The process is completely <span class="nb">stress-free</span> and handled by the team.”</blockquote><figcaption>Premier League footballer, Sculpt X client</figcaption></figure>
   </div>
 </section>
 

@@ -49,7 +49,7 @@
 
   // Fade up: text and images slide up as they scroll into view, one after another.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const parts = '.case .stack>*,.case .row,.quote,.handle .shot,.handle h2,.handle .row,.handle .btn,.all-copy>*,.trust li,.x,.agent>*,.enquiry .stack>*,.form,.svc h2,.svc .shot,.sub,.lines li,.glow .pad>h2,.steps li,.next>*';
+    const parts = '.case-tag,.case .stack>*,.case .shot,.card,.quote,.handle .shot,.handle h2,.handle .row,.handle .btn,.all-copy>*,.trust li,.x,.agent>*,.enquiry .stack>*,.form,.svc h2,.svc .shot,.sub,.lines li,.glow .pad>h2,.steps li,.next>*';
     const show = new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting).forEach((e, i) => {
         const el = e.target;
