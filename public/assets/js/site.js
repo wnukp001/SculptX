@@ -85,14 +85,14 @@
   const box = $('[data-x]');
   if (box) {
     const canvas = $('canvas', box), still = $('img', box), g = canvas.getContext('2d');
-    const section = $('[data-x-section]');
+    const section = box.closest('[data-x-section]');
     const labels = [...box.querySelectorAll('li')];
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const touch = matchMedia('(hover: none)');
     const LAST = 48;
     let sheets, size, ready = false, seen = false, raf = 0, aim = null, at = 16, clock = Math.asin(16 / 24 - 1), then = 0;
 
-    // Labels: the nearest one to the pointer grows and glows.
+    // Labels (homepage only): the nearest one to the pointer grows and glows.
     let lit = null, timer = 0;
     const light = (li) => { if (li === lit) return; lit?.classList.remove('lit'); li?.classList.add('lit'); lit = li; };
     const nearest = (x, y) => {
@@ -110,7 +110,7 @@
     box.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') light(nearest(e.clientX, e.clientY)); });
     box.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') light(null); });
     // Phones have no hover, so the glow moves round the four labels while the X is on screen.
-    const cycle = () => { clearInterval(timer); if (seen && touch.matches && !calm.matches) { let i = labels.indexOf(lit); timer = setInterval(() => light(labels[++i % 4]), 1800); } else if (touch.matches) light(null); };
+    const cycle = () => { clearInterval(timer); if (!labels.length) return; if (seen && touch.matches && !calm.matches) { let i = labels.indexOf(lit); timer = setInterval(() => light(labels[++i % 4]), 1800); } else if (touch.matches) light(null); };
 
     section.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const r = section.getBoundingClientRect(); aim = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); });
     section.addEventListener('pointerleave', () => { aim = null; });

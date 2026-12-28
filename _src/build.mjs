@@ -194,8 +194,8 @@ const service = (o) => `
 const step = (t, p) => `<li><img src="${A}/img/x-mark.svg" width="30" height="30" alt=""><div><h3>${t}</h3><p>${p}</p></div></li>`;
 
 const help = `
-<div class="glow help-hero">
-  <img class="motif" src="${A}/img/x-motif.svg" width="720" height="720" alt="">
+<div class="glow help-hero" data-x-section>
+  <div class="motif" data-x data-frames="${A}/x/" aria-hidden="true"><img class="x-art" src="${A}/x/still.webp" width="1000" height="1000" alt=""><canvas class="x-art" width="1000" height="1000"></canvas></div>
   ${header('help')}
   <div class="wrap help-copy stack"><h1 class="h1-l">How we <br class="m">can help.</h1><p class="lead">Start with the part you need now. The rest is there when you want it.</p></div>
 </div>

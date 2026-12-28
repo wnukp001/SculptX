@@ -135,7 +135,7 @@ h1{font-size:min(calc(46px + 46 * var(--f)),11.8vw);line-height:1.06}
 /* 3D X */
 .x{grid-area:x;position:relative;align-self:center;width:100%;max-width:600px;aspect-ratio:600/560;container-type:inline-size;justify-self:end;touch-action:pan-y}
 .x-art{position:absolute;left:50%;top:50%;width:80%;height:auto;aspect-ratio:1;max-width:none;transform:translate(-50%,-50%)}
-.x canvas{height:auto}
+.x canvas,.motif canvas{height:auto}
 .x li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font:400 clamp(20px,4.667cqw,28px)/1.2 var(--head);text-transform:uppercase;white-space:nowrap;cursor:default}
 .x li::before{content:"";position:absolute;inset:-24px -14px}
 .x span{display:block;position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),text-shadow .45s}
@@ -165,8 +165,9 @@ h1{font-size:min(calc(46px + 46 * var(--f)),11.8vw);line-height:1.06}
 .trap{position:absolute;left:-9999px}
 
 /* How we can help */
-.help-hero{position:relative;overflow:hidden;isolation:isolate}
-.motif{position:absolute;z-index:-1;max-width:none;width:calc(360px + 360 * var(--f));height:auto;left:calc(50% + 140px);top:calc(96px + 44 * var(--f))}
+.help-hero{position:relative;overflow-x:clip;isolation:isolate}
+.motif{--size:calc(330px + 230 * var(--f));position:absolute;z-index:-1;pointer-events:none;width:var(--size);aspect-ratio:1;right:max(calc(var(--gut) - 34px),calc((100vw - 1440px) / 2 + 38px));top:calc(56px + 32 * var(--f));opacity:.4;-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.35));mask-image:linear-gradient(#000 45%,rgba(0,0,0,.35))}
+.motif .x-art{width:100%}
 .help-copy{padding-top:calc(68px + 36 * var(--f));padding-bottom:calc(64px + 40 * var(--f))}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:96px;grid-template-areas:"shot title" "shot detail";padding-block:calc(72px + 48 * var(--f))}
 .svc.flip{grid-template-areas:"title shot" "detail shot"}
@@ -314,7 +315,7 @@ h1{font-size:min(calc(46px + 46 * var(--f)),11.8vw);line-height:1.06}
   .basis td,.basis td:first-child{width:auto;padding:0}
   .basis td+td{margin-top:10px}
   .ask .btn{width:100%}
-  .motif{left:auto;right:-160px}
+  .motif{right:-4px;top:92px;opacity:.3}
   .agent{flex-direction:column;align-items:flex-start}
   .cookie{flex-direction:column;align-items:stretch;padding-block:16px}
   .cookie .btn{flex:1;min-width:0;min-height:44px}
