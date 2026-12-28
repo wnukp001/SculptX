@@ -1,6 +1,7 @@
 // Builds the Sculpt X site. Run: node _src/build.mjs            -> public/ (for Vercel)
 //                              node _src/build.mjs --preview  -> preview/ (stand-alone, no email sending)
-import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sections, updated } from './policy.mjs';
@@ -19,6 +20,8 @@ const site = {
 };
 
 const A = preview ? 'assets' : '/assets';
+// The address changes whenever the file does, so browsers never show an old copy.
+const v = (file) => (preview ? '' : `?v=${createHash('sha256').update(readFileSync(join(root, 'public/assets', file))).digest('hex').slice(0, 8)}`);
 const link = (page) => (preview ? `${page || 'index'}.html` : `/${page}`);
 const ext = 'target="_blank" rel="noopener"';
 
@@ -272,8 +275,8 @@ ${p.noindex || preview ? '<meta name="robots" content="noindex">\n' : `<link rel
 <meta property="og:type" content="website"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${site.url}/${p.path}"><meta property="og:image" content="${site.url}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 `}<link rel="icon" href="${A}/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${A}/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-${kit}<link rel="stylesheet" href="${A}/css/site.css">
-<script src="${A}/js/site.js" defer></script>
+${kit}<link rel="stylesheet" href="${A}/css/site.css${v('css/site.css')}">
+<script src="${A}/js/site.js${v('js/site.js')}" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
