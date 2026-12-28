@@ -49,7 +49,7 @@
 
   // Fade up: text and images slide up as they scroll into view, one after another.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const parts = '.case-tag,.case .stack>*,.case .shot,.card,.quote,.handle .shot,.handle h2,.handle .row,.handle .btn,.all-copy>*,.trust li,.x,.agent>*,.enquiry .stack>*,.form,.svc h2,.svc .shot,.sub,.lines li,.glow .pad>h2,.steps li,.next>*';
+    const parts = '.case-tag,.case .stack>*,.case .shot,.card,.quote,.handle .shot,.handle h2,.handle .row,.handle .btn,.all-copy>*,.trust li,.x,.agent>*,.enquiry .stack>*,.form,.svc h2,.svc .shot,.sub,.lines li,.glow .pad>h2,.steps li,.next>*,.policy-body section>*,.ask';
     const show = new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting).forEach((e, i) => {
         const el = e.target;
@@ -64,6 +64,21 @@
     [...document.querySelectorAll(parts)]
       .filter((el) => !el.closest('.enquiry:has(h1)') && el.getBoundingClientRect().top > innerHeight)
       .forEach((el) => { el.classList.add('up'); show.observe(el); });
+  }
+
+  // Privacy policy: mark the section being read in the contents list
+  const toc = [...document.querySelectorAll('.toc a')];
+  if (toc.length) {
+    const parts = toc.map((a) => $(a.hash));
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const at = end ? parts.length - 1 : Math.max(0, parts.findLastIndex((s) => s.getBoundingClientRect().top < 100));
+      toc.forEach((a, i) => (i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
   }
 
   // 3D X: 49 rendered angles, blended. Sways on its own and follows the pointer.

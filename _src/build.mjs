@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sections, updated } from './policy.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const preview = process.argv.includes('--preview');
@@ -15,7 +16,6 @@ const site = {
   adobeFontsKit: '',
   instagram: 'https://www.instagram.com/sculptx.property',
   email: 'info@sculptx.co.uk',
-  privacy: 'https://sculptx.co.uk/privacy-policy',
 };
 
 const A = preview ? 'assets' : '/assets';
@@ -50,7 +50,7 @@ const menu = `
   <div class="menu-foot"><p class="private">What you tell us stays private.</p><a class="btn sage" href="${link('contact')}">Talk to us</a></div>
 </dialog>`;
 
-const footer = `
+const footer = (current) => `
 <footer class="foot wrap">
   <div class="foot-top">
     <a class="logo" href="${link('')}" aria-label="Sculpt X, home">${logo(140, 66)}</a>
@@ -58,7 +58,7 @@ const footer = `
       <a class="tl" href="${link('how-we-can-help')}">How we can help</a>
       <a class="tl" href="${site.instagram}" ${ext}>Instagram</a>
       <a class="tl" href="mailto:${site.email}">${site.email}</a>
-      <a class="tl" href="${site.privacy}">Privacy Policy</a>
+      <a class="tl" href="${link('privacy-policy')}"${current === 'privacy-policy' ? ' aria-current="page"' : ''}>Privacy Policy</a>
       <button class="tl" type="button" data-cookie-settings>Cookie settings</button>
     </nav>
   </div>
@@ -80,7 +80,7 @@ const form = `
   <div class="trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
   <button class="btn sage" type="submit">Send message</button>
   <p class="form-error" role="alert" hidden>Your message didn’t send. Please email <a href="mailto:${site.email}">${site.email}</a> instead.</p>
-  <p class="small">We only use your details to reply to you. See our <a href="${site.privacy}">Privacy Policy</a>.</p>
+  <p class="small">We only use your details to reply to you. See our <a href="${link('privacy-policy')}">Privacy Policy</a>.</p>
 </form>`;
 
 const enquiry = (h, contact) => `
@@ -230,10 +230,31 @@ ${enquiry('h1', true)}
 const message = (title, text, actions) => `${header('')}
 <main class="sage-bg"><div class="wrap thanks stack"><h1 class="h1-l">${title}</h1><p>${text}</p><div class="actions">${actions}</div></div></main>`;
 
+const policyParts = sections({ home: `<a href="${link('')}">sculptx.co.uk</a>`, mail: `<a href="mailto:${site.email}">${site.email}</a>` });
+const no = (i) => String(i + 1).padStart(2, '0');
+const privacy = `
+${header('')}
+<main>
+<div class="wrap policy-top">
+  <h1>Privacy<br>policy.</h1>
+  <div class="policy-intro"><p class="lead">This policy explains how Sculpt X Ltd collects and uses your personal information when you visit <a href="${link('')}">sculptx.co.uk</a>, contact us, request our ebook or become a client.</p><p class="updated">Last updated: <time datetime="${updated[0]}">${updated[1]}</time></p></div>
+</div>
+<div class="sage-bg">
+  <div class="wrap policy">
+    <nav class="toc" aria-labelledby="toc"><h2 id="toc">On this page</h2><ol>${policyParts.map(([id, title], i) => `<li><a href="#${id}"><span aria-hidden="true">${no(i)}</span>${title}</a></li>`).join('')}</ol></nav>
+    <div class="policy-body">
+      ${policyParts.map(([id, title, body], i) => `<section id="${id}"><h2><span aria-hidden="true">${no(i)}</span>${title}</h2>${body}</section>`).join('\n      ')}
+      <div class="ask"><div><h2>Questions about your data?</h2><p>Email us and we will reply within one month.</p></div><a class="btn sage" href="mailto:${site.email}">${site.email}</a></div>
+    </div>
+  </div>
+</div>
+</main>`;
+
 const pages = [
   { file: 'index', path: '', title: 'Sculpt X | Property for sport, media and entertainment', desc: 'Residential and commercial property for people in sport, media and entertainment, handled from the first search to long-term management.', body: home },
   { file: 'how-we-can-help', path: 'how-we-can-help', title: 'How we can help | Sculpt X', desc: 'Finding a home, residential and commercial property to rent out, buying it and looking after it. Five steps, one point of contact.', body: help },
   { file: 'contact', path: 'contact', title: 'Contact | Sculpt X', desc: 'Tell us roughly what you have in mind. You don’t need a finished brief. What you tell us stays private.', body: contact },
+  { file: 'privacy-policy', path: 'privacy-policy', title: 'Privacy Policy | Sculpt X', desc: 'How Sculpt X Ltd collects and uses your personal information when you visit our website, contact us, request our ebook or become a client.', body: privacy },
   { file: 'thank-you', path: 'thank-you', noindex: 1, title: 'Thank you | Sculpt X', desc: 'We’ve got your message.', body: message('Thank you.', 'We’ve got your message. We’ll call you on the number you gave us.', `<a class="btn dark" href="${site.instagram}" ${ext}>Follow @sculptx.property</a><a class="btn dark" href="${link('')}">Back to the homepage</a>`) },
   { file: '404', path: '404', noindex: 1, title: 'Page not found | Sculpt X', desc: 'This page doesn’t exist.', body: message('Page not found.', 'This page doesn’t exist or has moved.', `<a class="btn dark" href="${link('')}">Back to the homepage</a>`) },
 ];
@@ -257,7 +278,7 @@ ${kit}<link rel="stylesheet" href="${A}/css/site.css">
 <body>
 <a class="skip" href="#content">Skip to content</a>
 ${p.body.replace('<main', '<main id="content" tabindex="-1"')}
-${footer}
+${footer(p.path)}
 ${menu}
 ${cookies}
 </body>

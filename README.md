@@ -10,5 +10,5 @@ Static HTML, CSS and JavaScript, plus one Vercel function that emails enquiries.
 
 1. **Acumin Pro Wide**: create an Adobe Fonts web project with Light and Bold, then put its ID in `site.adobeFontsKit` in `_src/build.mjs`. Until then the site uses a close fallback.
 2. **Enquiry emails**: in Vercel, set `RESEND_API_KEY` and `ENQUIRY_FROM` (an address on a domain verified in Resend). `ENQUIRY_TO` defaults to info@sculptx.co.uk. Send a real test.
-3. **Privacy Policy**: links point at https://sculptx.co.uk/privacy-policy, a page on the current site. Move that page into this project before the domain switches over.
+3. **Privacy Policy**: the page is built from `_src/policy.mjs`. Its wording still names Squarespace as the website and forms host. Have it updated for the real hosts (Vercel, and Resend for form emails) before the domain switches over.
 4. **Analytics**: add the snippet to `analytics()` in `site.js`. It only runs after a visitor accepts.
