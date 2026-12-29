@@ -196,6 +196,7 @@ h1{font-size:min(calc(46px + 46 * var(--f)),11.8vw);line-height:1.06}
 /* Privacy policy */
 .policy-top{padding-top:calc(56px + 24 * var(--f));padding-bottom:calc(56px + 24 * var(--f))}
 .policy-top h1{font-size:min(calc(84px + 82 * var(--f)),25vw);line-height:1.03}
+.policy-top h1.long{font-size:min(calc(84px + 82 * var(--f)),18.4vw)}
 .policy-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 64px;margin-top:calc(32px + 12 * var(--f));padding-top:calc(24px + 4 * var(--f));border-top:1px solid rgba(255,255,255,.25)}
 .policy-intro .lead{max-width:750px}
 .updated{flex:none;background:var(--sage);color:#000;padding:0 14px;font-size:min(calc(12px + 2 * var(--f)),3.2vw);line-height:32px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
@@ -331,3 +332,5 @@ h1{font-size:min(calc(46px + 46 * var(--f)),11.8vw);line-height:1.06}
 }
 @media(min-width:901px) and (max-width:1180px){.case .h2{font-size:min(calc(46px + 46 * var(--f)),7vw)}}
 @media(max-width:1020px){.quote blockquote{text-wrap:balance}}
+@media(min-width:901px) and (max-width:1180px){.foot nav{gap:8px 18px;justify-content:flex-end;font-size:14px}.foot nav .tl{font-size:14px}}
+@media(min-width:901px) and (max-width:1050px){.foot-top{flex-direction:column;align-items:flex-start}.foot nav{justify-content:flex-start}}
