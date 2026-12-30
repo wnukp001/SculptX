@@ -343,4 +343,4 @@ h1{font-size:min(calc(46px + 46 * var(--f)),11.8vw);line-height:1.06}
 @media(min-width:901px) and (max-width:1180px){.case .h2{font-size:min(calc(46px + 46 * var(--f)),7vw)}}
 @media(max-width:1020px){.quote blockquote{text-wrap:balance}}
 @media(max-width:480px){.foot-top{gap:12px}.foot-top .logo img{width:min(124px,31vw)}.foot-act{gap:10px}.foot-act .btn{min-height:48px;padding:0 20px}.foot .sq{width:48px;padding:0}.foot-mid nav:last-child{padding-left:4px}}
-@media(max-width:360px){.foot-mid .tl{font-size:15px}}
+@media(max-width:360px){.foot-mid .tl{font-size:15px}.foot-act .btn.sage{padding:0 12px}}
