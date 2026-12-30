@@ -28,13 +28,15 @@ const ext = 'target="_blank" rel="noopener"';
 
 const logo = (w, h) => `<img src="${A}/img/logo.svg" width="${w}" height="${h}" alt="Sculpt X">`;
 
+const igIcon = (n) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg>`;
+
 const header = (current) => `
 <header class="bar wrap">
   <a class="logo" href="${link('')}" aria-label="Sculpt X, home">${logo(140, 66)}</a>
   <nav class="nav" aria-label="Main">
     <a class="tl" href="${link('how-we-can-help')}"${current === 'help' ? ' aria-current="page"' : ''}>How we can help</a>
     <a class="btn sage" href="${link('contact')}"${current === 'contact' ? ' aria-current="page"' : ''}>Talk to us</a>
-    <a class="ig" href="${site.instagram}" ${ext} aria-label="Sculpt X on Instagram"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg></a>
+    <a class="ig" href="${site.instagram}" ${ext} aria-label="Sculpt X on Instagram">${igIcon(26)}</a>
   </nav>
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog" data-open-menu><i></i><i></i></button>
 </header>`;
@@ -54,21 +56,25 @@ const menu = `
   <div class="menu-foot"><p class="private">What you tell us stays private.</p><a class="btn sage" href="${link('contact')}">Talk to us</a></div>
 </dialog>`;
 
-const footer = (current) => `
+const footer = (current) => {
+  const item = (page, name) => `<li><a class="tl" href="${link(page)}"${current === page ? ' aria-current="page"' : ''}>${name}</a></li>`;
+  return `
 <footer class="foot wrap">
   <div class="foot-top">
-    <a class="logo" href="${link('')}" aria-label="Sculpt X, home">${logo(140, 66)}</a>
-    <nav aria-label="Footer">
-      <a class="tl" href="${link('how-we-can-help')}">How we can help</a>
-      <a class="tl" href="${site.instagram}" ${ext}>Instagram</a>
-      <a class="tl" href="mailto:${site.email}">${site.email}</a>
-      <a class="tl" href="${link('privacy-policy')}"${current === 'privacy-policy' ? ' aria-current="page"' : ''}>Privacy Policy</a>
-      <a class="tl" href="${link('terms-and-conditions')}"${current === 'terms-and-conditions' ? ' aria-current="page"' : ''}>Terms &amp; conditions</a>
-      <button class="tl" type="button" data-cookie-settings>Cookie settings</button>
-    </nav>
+    <a class="logo" href="${link('')}" aria-label="Sculpt X, home"><img src="${A}/img/logo-sage.svg" width="200" height="94" alt="Sculpt X"></a>
+    <div class="foot-act"><a class="btn sage" href="${link('contact')}">Talk to us</a><a class="btn line sq" href="${site.instagram}" ${ext} aria-label="Sculpt X on Instagram">${igIcon(24)}</a></div>
   </div>
-  <p class="legal">© 2026 Sculpt X Limited. Registered in England and Wales, company number 16788512. Registered office: 34 West Drive, Sonning, Reading RG4 6GD.</p>
+  <div class="foot-mid">
+    <div class="foot-mail"><h2>Email us</h2><a href="mailto:${site.email}">${site.email}</a></div>
+    <nav aria-labelledby="foot-pages"><h2 id="foot-pages">Pages</h2><ul>${item('', 'Home')}${item('how-we-can-help', 'How we can help')}</ul></nav>
+    <nav aria-labelledby="foot-legal"><h2 id="foot-legal">Legal</h2><ul>${item('privacy-policy', 'Privacy Policy')}${item('terms-and-conditions', 'Terms &amp; conditions')}<li><button class="tl" type="button" data-cookie-settings>Cookie settings</button></li></ul></nav>
+  </div>
+  <div class="foot-end">
+    <p>© 2026 Sculpt X Limited. Registered in England and Wales, company number 16788512. Registered office: 34 West Drive, Sonning, Reading RG4 6GD.</p>
+    <a class="tl" href="#top">Back to top <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 13.5V1M1.5 6.5L7 1l5.5 5.5"/></svg></a>
+  </div>
 </footer>`;
+};
 
 const cookies = `
 <section class="cookie" aria-label="Cookies" data-cookie hidden>
@@ -125,11 +131,11 @@ const home = `
       <div class="stack">
         <h2 class="h2 h2-l">Several<br>properties.<br>One negotiation.</h2>
         <p class="lead">We handled the purchase of several rental properties for a Premier League footballer as a single deal. We manage them for him now.</p>
-        <div class="actions"><a class="btn dark" href="#enquiry">Talk to us</a><a class="btn line-ink" href="#results">See our work</a></div>
+        <div class="actions"><a class="btn dark" href="#enquiry">Talk to us</a></div>
       </div>
       <div class="shot"><img src="${A}/img/mansion.webp" srcset="${A}/img/mansion-700.webp 700w, ${A}/img/mansion.webp 1000w" sizes="(max-width:900px) 92vw, 596px" width="1000" height="1000" loading="lazy" alt="Red-brick mansion block with white balconies on a London street corner"></div>
     </div>
-    <ul class="cards" id="results">
+    <ul class="cards">
       ${card('Price', 'Below asking', 'We negotiated the price down before terms were agreed.')}
       ${card('Valuation', 'Below valuation', 'The lender valued the properties above the price he paid.')}
       ${card('Total cost', 'Under forecast', 'The total cost to complete finished below our first estimate.')}
