@@ -1,1 +1,1 @@
-{ "name": "sculptx-site", "private": true, "type": "module", "scripts": { "build": "node _src/build.mjs", "preview": "node _src/build.mjs --preview" } }
+{"name":"sculptx-site","private":true,"type":"module","scripts":{"build":"node _src/build.mjs","preview":"node _src/build.mjs --preview"},"dependencies":{"nodemailer":"^11.4.1"}}

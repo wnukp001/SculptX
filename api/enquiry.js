@@ -1,8 +1,10 @@
-// Emails each enquiry to Sculpt X through Resend (resend.com).
+// Emails each enquiry to Sculpt X through their own Google Workspace mailbox.
 // Vercel environment variables:
-//   RESEND_API_KEY   required
-//   ENQUIRY_FROM     required, an address on a domain verified in Resend, e.g. "Sculpt X website <website@sculptx.co.uk>"
-//   ENQUIRY_TO       optional, defaults to info@sculptx.co.uk
+//   GMAIL_USER           required, the full address of the mailbox that sends, e.g. info@sculptx.co.uk
+//   GMAIL_APP_PASSWORD   required, a Google app password for that mailbox (not its normal password)
+//   ENQUIRY_TO           optional, defaults to info@sculptx.co.uk
+import nodemailer from 'nodemailer';
+
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 
 export default async function handler(req, res) {
@@ -21,25 +23,27 @@ export default async function handler(req, res) {
   const message = clean(b.message, 4000);
   if (!name || !phone || !message || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return res.status(400).json({ error: 'Please check the form' });
 
-  const { RESEND_API_KEY, ENQUIRY_FROM, ENQUIRY_TO = 'info@sculptx.co.uk' } = process.env;
-  if (!RESEND_API_KEY || !ENQUIRY_FROM) { console.error('Enquiry email is not configured'); return res.status(500).json({ error: 'Not configured' }); }
+  const { GMAIL_USER, GMAIL_APP_PASSWORD, ENQUIRY_TO = 'info@sculptx.co.uk' } = process.env;
+  if (!GMAIL_USER || !GMAIL_APP_PASSWORD) { console.error('Enquiry email is not configured'); return res.status(500).json({ error: 'Not configured' }); }
 
   try {
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: ENQUIRY_FROM,
-        to: [ENQUIRY_TO],
-        ...(email && { reply_to: email }),
-        subject: `Website enquiry: ${name}`,
-        text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email || 'Not given'}\n\n${message}`,
-      }),
+    const mail = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || 'smtp.gmail.com',
+      port: Number(process.env.SMTP_PORT || 465),
+      secure: !process.env.SMTP_HOST, // SMTP_HOST is only for local tests
+      auth: { user: GMAIL_USER.trim(), pass: GMAIL_APP_PASSWORD.replace(/\s+/g, '') },
+      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000,
     });
-    if (!r.ok) { console.error('Resend refused the email', r.status); return res.status(502).json({ error: 'Not sent' }); }
+    await mail.sendMail({
+      from: { name: 'Sculpt X website', address: GMAIL_USER.trim() },
+      to: ENQUIRY_TO,
+      ...(email && { replyTo: { name, address: email } }),
+      subject: `Website enquiry: ${name}`,
+      text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email || 'Not given'}\n\n${message}`,
+    });
     return done();
   } catch (e) {
-    console.error('Resend could not be reached', e?.message);
+    console.error('Enquiry email was not sent', e?.code, e?.responseCode);
     return res.status(502).json({ error: 'Not sent' });
   }
 }
