@@ -302,7 +302,7 @@ ${preview ? `<meta name="claude:search" content="Preview of the Sculpt X propert
 <meta name="description" content="${p.desc}">
 <meta name="theme-color" content="#000000">
 ${p.noindex || preview ? '<meta name="robots" content="noindex">\n' : `<link rel="canonical" href="${site.url}/${p.path}">
-<meta property="og:type" content="website"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${site.url}/${p.path}"><meta property="og:image" content="${site.url}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${site.url}/${p.path}"><meta property="og:site_name" content="Sculpt X"><meta property="og:image" content="${site.url}/assets/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sculpt X: property for sport, media and entertainment"><meta name="twitter:card" content="summary_large_image">
 `}<link rel="icon" href="${A}/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${A}/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 ${kit}<link rel="stylesheet" href="${A}/css/site.css${v('css/site.css')}">
