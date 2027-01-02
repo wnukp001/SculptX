@@ -67,7 +67,7 @@ const footer = (current) => {
   <div class="foot-mid">
     <div class="foot-mail"><h2>Email us</h2><a href="mailto:${site.email}">${site.email}</a></div>
     <nav aria-labelledby="foot-pages"><h2 id="foot-pages">Pages</h2><ul>${item('', 'Home')}${item('how-we-can-help', 'How we can help')}</ul></nav>
-    <nav aria-labelledby="foot-legal"><h2 id="foot-legal">Legal</h2><ul>${item('privacy-policy', 'Privacy Policy')}${item('terms-and-conditions', 'Terms &amp; conditions')}<li><button class="tl" type="button" data-cookie-settings>Cookie settings</button></li></ul></nav>
+    <nav aria-labelledby="foot-legal"><h2 id="foot-legal">Legal</h2><ul>${item('privacy-policy', 'Privacy Policy')}${hideTerms ? '' : item('terms-and-conditions', 'Terms &amp; conditions')}<li><button class="tl" type="button" data-cookie-settings>Cookie settings</button></li></ul></nav>
   </div>
   <div class="foot-end">
     <p>© 2026 Sculpt X Limited. Registered in England and Wales, company number 16788512. Registered office: 34 West Drive, Sonning, Reading RG4 6GD.</p>
@@ -278,7 +278,9 @@ const termsPage = legal({
   ask: ['Questions about these terms?', 'Email us and we will be happy to help.'],
 });
 const termsDraft = /\[(ANSWER|DATE)/.test(termsPage);
-if (termsDraft) console.log('Terms and conditions still has [placeholders], so it is hidden from search engines.');
+// Until every blank is filled in, the live site leaves out the page and its footer link. The preview keeps both.
+const hideTerms = termsDraft && !preview;
+if (termsDraft) console.log('Terms and conditions still has [placeholders], so the live site leaves it out.');
 
 const pages = [
   { file: 'index', path: '', title: 'Sculpt X | Property for sport, media and entertainment', desc: 'Residential and commercial property for people in sport, media and entertainment, handled from the first search to long-term management.', body: home },
@@ -317,7 +319,11 @@ ${cookies}
 `;
 
 if (preview) { rmSync(out, { recursive: true, force: true }); mkdirSync(out); cpSync(join(root, 'public/assets'), join(out, 'assets'), { recursive: true }); }
-for (const p of pages) writeFileSync(join(out, `${p.file}.html`), doc(p));
+for (const p of pages) {
+  const file = join(out, `${p.file}.html`);
+  if (hideTerms && p.file === 'terms-and-conditions') rmSync(file, { force: true });
+  else writeFileSync(file, doc(p));
+}
 if (!preview) {
   const listed = pages.filter((p) => !p.noindex);
   writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed.map((p) => `<url><loc>${site.url}/${p.path}</loc></url>`).join('')}</urlset>\n`);
